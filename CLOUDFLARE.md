@@ -4,8 +4,8 @@
 > **Il progetto `marini-didattica-admin` è protetto da una pagina di login e da
 > una sessione firmata HttpOnly.** Se `ADMIN_USER` e `ADMIN_PASS` non sono
 > configurati, il worker risponde `503` (fail closed) e non serve alcun
-> contenuto. La password non va mai nel repository: il repository `materiale` è
-> pubblico. Vedi la sezione 6.
+> contenuto. La password non va mai nel repository, nemmeno in uno privato: il
+> repository `materiale` deve restare privato. Vedi la sezione 6.
 
 Tutti i siti deployabili sono stati spostati da GitHub Pages a **Cloudflare
 Pages**. Ogni sito è un progetto separato. Il dominio personalizzato è
@@ -108,16 +108,17 @@ repository secret**:
 I workflow usano `cloudflare/wrangler-action@v3` e non richiedono altri
 segreti.
 
-### 5. Rendi privato `materiale`
+### 5. Mantieni privato `materiale`
 
 Il repository `materiale` contiene `content/students.json` (codici e nomi) e i
-sorgenti riservati. Finché è pubblico, nessuna protezione del sito ha senso.
-Rendilo privato: **Settings → General → Danger Zone → Change visibility →
-Private**. Cloudflare Pages non ne ha bisogno per il deploy via GitHub Actions.
+sorgenti riservati. È privato e deve restarlo: Cloudflare Pages non ne ha
+bisogno per il deploy via GitHub Actions.
 
-I file sono già nella storia Git. Dopo aver fatto un backup, valuta la pulizia
-della storia con `git filter-repo` e considera compromessi i codici già
-pubblicati. Le altre repository possono restare pubbliche.
+Se il repository è stato pubblico in passato, la storia Git contiene ancora
+codici e nomi: non renderlo pubblico di nuovo. Dopo aver fatto un backup, valuta
+la pulizia della storia con `git filter-repo`; la rotazione dei codici è l'unico
+modo per revocare quelli già esposti. Le altre repository possono restare
+pubbliche.
 
 ### 6. Configura il login del progetto admin
 
@@ -201,11 +202,11 @@ Dopo il primo push su `main` di ogni repository:
 | `https://admin.didattica.mattia-marini.com/login/` senza sessione | `200` (pagina di login) |
 | `https://admin.didattica.mattia-marini.com/admin/` senza sessione | `303` verso `/login/?next=...` |
 | `https://admin.didattica.mattia-marini.com/admin/` con sessione valida | `200` |
-| `https://admin.didattica.mattia-marini.com/raw/private/MRNMTT03/...` senza sessione | `303` |
+| `https://admin.didattica.mattia-marini.com/raw/private/<codice-staff>/...` senza sessione | `303` |
 | `https://admin.didattica.mattia-marini.com/login/` | `503` se `ADMIN_USER`/`ADMIN_PASS` mancano |
 | `https://materiale.didattica.mattia-marini.com/login/` | `404` |
 | `https://materiale.didattica.mattia-marini.com/admin/` | `404` |
-| `https://materiale.didattica.mattia-marini.com/raw/private/MRNMTT03/...` | `404` |
+| `https://materiale.didattica.mattia-marini.com/raw/private/<codice-staff>/...` | `404` |
 | `https://materiale.didattica.mattia-marini.com/private/<codice>/` | accesso diretto, senza login |
 | `https://materiale.didattica.mattia-marini.com/raw/private/<codice>/...` | accesso diretto |
 | `https://didattica.mattia-marini.com/` | sito principale |
@@ -290,7 +291,7 @@ aggiungi un dominio personalizzato, verifica che
   worker applica login e sessione firmata a ogni richiesta.
 
 La cartella staff è quella con `"staff": true` in `content/students.json`
-(attualmente `admin`, codice `MRNMTT03`). Le pagine pubbliche `/private/<codice>`
+(attualmente la cartella `admin`). Le pagine pubbliche `/private/<codice>`
 non vengono generate per le cartelle staff.
 
 ## Nota sulla build Typst

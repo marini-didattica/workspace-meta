@@ -5,10 +5,11 @@
 	"lsp": true,
 
 	"mcp": {
-		"code-graph": {
+		"codegraph": {
 			"type": "local",
-			"command": ["bunx", "-y", "@colbymchenry/codegraph"],
-			"enabled": true
+			"command": ["codegraph", "serve", "--mcp"],
+			"disabled": false,
+			"codemode": false
 		},
 
 		"chrome-devtools": {
@@ -28,7 +29,6 @@
 			"type": "local",
 			"command": ["bunx", "-y", "@upstash/context7-mcp"]
 		}
-
 
 		// "slidev": {
 		// 	"type": "remote",
