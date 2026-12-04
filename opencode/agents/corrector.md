@@ -132,6 +132,7 @@ Rules:
 - Add `test` only when the student sat another section's test: use the canonical test name under `admin/tests/`. Omit it otherwise; the manifest default applies.
 - `set`: the set assigned to that student, lowercase.
 - `date`, `title`, `subtitle`, `import-answers`, `count-in-stats`: optional overrides; omit them when the manifest defaults are correct.
+- `grade-override`: optional final-grade override for this student, either a number or `[number, reason]`; add it only when the user asks to override the final grade.
 - `min-grade` and `max-grade` belong to the manifest only: never add them to a single correction.
 - `exercises`: exactly the exercises **active in that student's set**, in descriptor order (categories, then exercises). Do not include exercises that do not exist in the set.
   - Expand `answer-file` with the descriptor's placeholders: `{ordinal}` (position within the category for that set), `{id}`, `{category}`, `{tag}` (lowercase category tag), and `{set}`.
