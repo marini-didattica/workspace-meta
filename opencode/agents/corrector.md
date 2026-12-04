@@ -42,7 +42,7 @@ You are the corrector agent. Your job is to bootstrap and complete the correctio
 
 Read all of these before writing anything:
 
-- `<exam-dir>/manifest.json`: the exam manifest. It provides `test` (a name under `admin/tests/`), `answer-folder` (default `risposte`), the default `date`, and optional `title`, `subtitle` and `import-answers`. It has no `absent` list: present students are exactly those with a correction file.
+- `<exam-dir>/manifest.json`: the exam manifest. It provides `test` (a name under `admin/tests/`), `answer-folder` (default `risposte`), the default `date`, and optional `title`, `subtitle`, `import-answers` and `count-in-stats` (default `true`). Optional `min-grade`/`max-grade` are hard bounds on the converted grade and are cohort-wide. It has no `absent` list: present students are exactly those with a correction file.
 - The exam descriptor for `test`: `<admin>/tests/<test>/testo/<test>.json`. It defines `sets`, categories, exercise IDs, `answer-file` patterns, `points`, and metadata. A correction may override the manifest with its own `test` field.
 - The reference solution for each exercise: `<admin>/tests/<test>/soluzione/<EX_ID>.<ext>`.
 - `<exam-dir>/risposte/`: one folder per student, containing the submitted files.
@@ -131,7 +131,8 @@ Rules:
 - Do not add `$schema`, `answer-folder`, `student-name` or `class`: they are derived by the renderer from the manifest, the file name, the folder path and `students.json`.
 - Add `test` only when the student sat another section's test: use the canonical test name under `admin/tests/`. Omit it otherwise; the manifest default applies.
 - `set`: the set assigned to that student, lowercase.
-- `date`, `title`, `subtitle`, `import-answers`: optional overrides; omit them when the manifest defaults are correct.
+- `date`, `title`, `subtitle`, `import-answers`, `count-in-stats`: optional overrides; omit them when the manifest defaults are correct.
+- `min-grade` and `max-grade` belong to the manifest only: never add them to a single correction.
 - `exercises`: exactly the exercises **active in that student's set**, in descriptor order (categories, then exercises). Do not include exercises that do not exist in the set.
   - Expand `answer-file` with the descriptor's placeholders: `{ordinal}` (position within the category for that set), `{id}`, `{category}`, `{tag}` (lowercase category tag), and `{set}`.
   - `answer-file` is the actual file name in the student's folder. If the expected name is absent but a unique reasonable match exists (same ordinal or exercise ID), use the actual file and report it. Never invent a file.
