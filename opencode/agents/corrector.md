@@ -42,7 +42,7 @@ You are the corrector agent. Your job is to bootstrap and complete the correctio
 
 Read all of these before writing anything:
 
-- `<exam-dir>/manifest.json`: the exam manifest. It provides `test` (a name under `admin/tests/`), `answer-folder` (default `risposte`), the default `date`, and optional `title`, `subtitle`, `import-answers` and `count-in-stats` (default `true`). Optional `min-grade`/`max-grade` are hard bounds on the converted grade and are cohort-wide. It has no `absent` list: present students are exactly those with a correction file.
+- `<exam-dir>/manifest.json`: the exam manifest. It provides `test` (a name under `admin/tests/`), `answer-folder` (default `risposte`), the default `date`, and optional `title`, `subtitle`, `import-answers` and `count-in-stats` (default `true`). Optional `min-grade`/`max-grade` are hard bounds on the converted grade and are cohort-wide; `grade-rounding` sets the final-grade rounding step (default `0.5`). It has no `absent` list: present students are exactly those with a correction file.
 - The exam descriptor for `test`: `<admin>/tests/<test>/testo/<test>.json`. It defines `sets`, categories, exercise IDs, `answer-file` patterns, `points`, and metadata. A correction may override the manifest with its own `test` field.
 - The reference solution for each exercise: `<admin>/tests/<test>/soluzione/<EX_ID>.<ext>`.
 - `<exam-dir>/risposte/`: one folder per student, containing the submitted files.
